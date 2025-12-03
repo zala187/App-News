@@ -1,0 +1,13 @@
+#img{
+   
+    height:80px;
+}
+a{
+    cursor: pointer;
+}
+
+
+#slider{
+    overflow-x: scroll;
+    font-size: 20px;
+}
