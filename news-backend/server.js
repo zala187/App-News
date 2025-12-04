@@ -5,6 +5,11 @@ import fetch from "node-fetch";
 const app = express();
 app.use(cors());
 
+// ADD THIS ROUTE (FIX)
+app.get("/", (req, res) => {
+  res.send("API is running...");
+});
+
 app.get("/news", async (req, res) => {
   try {
     const category = (req.query.category || "general").toLowerCase();
@@ -17,7 +22,6 @@ app.get("/news", async (req, res) => {
     const data = await response.json();
     console.log("API Data:", data);
 
-    // Very important fix
     const filteredArticles = Array.isArray(data.articles)
       ? data.articles.filter((article) => article.urlToImage)
       : [];
